@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Focus Mode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e12;
+      --surface: #16161e;
+      --surface2: #1e1e2a;
+      --border: #2a2a38;
+      --accent: #7c6aff;
+      --accent-glow: rgba(124,106,255,0.25);
+      --green: #3ddba0;
+      --green-glow: rgba(61,219,160,0.2);
+      --text: #e8e8f0;
+      --muted: #7070a0;
+      --danger: #ff6b6b;
+    }
+
+    body {
+      width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .header-text h1 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .header-text p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .main {
+      padding: 18px;
+    }
+
+    /* Toggle Card */
+    .toggle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .toggle-card.active {
+      border-color: var(--green);
+      box-shadow: 0 0 20px var(--green-glow);
+    }
+
+    .toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .toggle-card.active .status-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 8px var(--green); }
+      50% { box-shadow: 0 0 16px var(--green); }
+    }
+
+    .toggle-label strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-label span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .switch input { display: none; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: all 0.3s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    input:checked + .slider {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 10px var(--green-glow);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(20px);
+      background: #fff;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-box .lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Quick-add popular sites */
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .quick-sites {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .site-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .site-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--surface2);
+    }
+
+    .site-chip.blocked {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: rgba(255,107,107,0.08);
+    }
+
+    .site-chip img {
+      width: 13px;
+      height: 13px;
+      border-radius: 2px;
+    }
+
+    /* Footer buttons */
+    .footer {
+      display: flex;
+      gap: 8px;
+      padding: 0 18px 16px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: all 0.2s;
+      letter-spacing: 0.2px;
+    }
+
+    .btn:hover {
+      background: var(--surface2);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #6a58ff;
+      border-color: #6a58ff;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🎯</div>
+    <div class="header-text">
+      <h1>Focus Mode</h1>
+      <p>Stay productive, block distractions</p>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="toggle-card" id="toggleCard">
+      <div class="toggle-left">
+        <div class="status-dot" id="statusDot"></div>
+        <div class="toggle-label">
+          <strong id="statusLabel">Focus Mode Off</strong>
+          <span id="statusSub">Click to start focusing</span>
+        </div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="focusToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="num" id="blockedCount">0</div>
+        <div class="lbl">Sites Blocked</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statusIcon">⏸</div>
+        <div class="lbl">Status</div>
+      </div>
+    </div>
+
+    <div class="section-label">Quick Block</div>
+    <div class="quick-sites" id="quickSites">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="btn" id="optionsBtn">⚙ Manage List</button>
+    <button class="btn btn-primary" id="addCurrentBtn">+ Block This Site</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
