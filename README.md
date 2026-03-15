@@ -6,7 +6,7 @@
 
 ### Method 1 — Manual Install (Recommended)
 
-1. **[⬇️ Download the latest release (focus-mode-extension.zip)](hhttps://github.com/t4sn33m-s4h4t/Focus-Mode/raw/refs/heads/main/Focus-Mode.zip)**
+1. **[⬇️ Download the latest release (Focus-Mode.zip)](https://github.com/t4sn33m-s4h4t/Focus-Mode/raw/refs/heads/main/Focus-Mode.zip)**
 2. Unzip the downloaded file
 3. Open Chrome and go to `chrome://extensions/`
 4. Enable **Developer Mode** (toggle in top-right corner)
